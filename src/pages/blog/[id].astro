@@ -13,9 +13,11 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const giftGuide = post.id === 'tea-gift-guide';
+const inquiry = giftGuide ? '送禮' : `我看了「${post.data.title}」文章，想請你幫我選茶`;
 ---
 
-<Base title={`${post.data.title}｜88茶葉`} description={post.data.description}>
+<Base title={`${post.data.title}｜88茶葉`} description={post.data.description} lineMessage={giftGuide ? inquiry : undefined}>
 
   <article class="article">
     <div class="article-header">
@@ -38,8 +40,8 @@ const { Content } = await render(post);
         <div class="cta-divider">
           <span>🍃</span>
         </div>
-        <p>想嚐嚐正宗台灣高山茶？</p>
-        <a href={lineMessageUrl(`我看了「${post.data.title}」文章，想請你幫我選茶`)} target="_blank" rel="noopener" class="cta-button">加 LINE 選茶下單 →</a>
+        <p>{giftGuide ? '每盒想抓多少預算？我們陪你選。' : '想嚐嚐正宗台灣高山茶？'}</p>
+        <a href={lineMessageUrl(inquiry)} target="_blank" rel="noopener" class="cta-button">{giftGuide ? '到 LINE 詢問送禮' : '加 LINE 選茶下單 →'}</a>
       </div>
     </div>
   </article>
