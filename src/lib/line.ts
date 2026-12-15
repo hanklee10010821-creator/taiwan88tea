@@ -1,5 +1,7 @@
 const LINE_OFFICIAL_ACCOUNT_ID = '@wgc0409f';
 
+export const lineQrUrl = `https://line.me/R/ti/p/${encodeURIComponent(LINE_OFFICIAL_ACCOUNT_ID)}`;
+
 export function lineMessageUrl(message: string) {
   return `https://line.me/R/oaMessage/${encodeURIComponent(LINE_OFFICIAL_ACCOUNT_ID)}/?${encodeURIComponent(message)}`;
 }

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { lineMessageUrl } from '../../lib/line';
+import { lineMessageUrl, lineQrUrl } from '../../lib/line';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -42,6 +42,7 @@ const inquiry = giftGuide ? '送禮' : `我看了「${post.data.title}」文章�
         </div>
         <p>{giftGuide ? '每盒想抓多少預算？我們陪你選。' : '想嚐嚐正宗台灣高山茶？'}</p>
         <a href={lineMessageUrl(inquiry)} target="_blank" rel="noopener" class="cta-button">{giftGuide ? '到 LINE 詢問送禮' : '加 LINE 選茶下單 →'}</a>
+        <a href={lineQrUrl} target="_blank" rel="noopener" class="cta-qr">在電腦上掃碼加入 LINE</a>
       </div>
     </div>
   </article>
@@ -198,6 +199,14 @@ const inquiry = giftGuide ? '送禮' : `我看了「${post.data.title}」文章�
   .cta-button:hover {
     background: var(--tea-green-deep);
     transform: translateY(-2px);
+  }
+  .cta-qr {
+    display: block;
+    width: fit-content;
+    margin: 0.85rem auto 0;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    text-decoration: underline;
   }
 
   @media (max-width: 768px) {

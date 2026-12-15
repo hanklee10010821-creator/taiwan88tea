@@ -1,5 +1,5 @@
 ---
-import { lineMessageUrl, lineMessages } from '../lib/line';
+import { lineMessageUrl, lineMessages, lineQrUrl } from '../lib/line';
 
 interface Props {
   title: string;
@@ -175,6 +175,7 @@ const currentLineUrl = lineMessageUrl(currentLineMessage);
           <div class="footer-col">
             <h4>聯絡</h4>
             <a href={currentLineUrl} target="_blank" rel="noopener">LINE 官方帳號</a>
+            <a href={lineQrUrl} target="_blank" rel="noopener">在電腦上掃碼加入 LINE</a>
             <a href="https://www.facebook.com/taiwan88tea/" target="_blank" rel="noopener">Facebook</a>
             <a href="https://www.instagram.com/taiwan88tea/" target="_blank" rel="noopener">Instagram</a>
           </div>
