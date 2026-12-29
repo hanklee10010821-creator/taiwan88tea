@@ -1,0 +1,98 @@
+---
+import { lineMessageUrl } from '../lib/line';
+const options = [3, 2, 1, 4, 5, 0].map(n => {
+  const parts = [n && '南投優良獎 ' + n + ' 盒', n < 5 && '梨山冬茶三星獎 ' + (5 - n) + ' 盒'].filter(Boolean);
+  return {
+    label: [n && '南投 ' + n + ' 盒', n < 5 && '梨山 ' + (5 - n) + ' 盒'].filter(Boolean).join(' ＋ '),
+    url: lineMessageUrl('想問' + parts.join('、') + '多少錢？'),
+  };
+});
+---
+<section id="year-end" aria-labelledby="tea-title">
+  <div class="tea-wrap">
+    <header>
+      <p class="season">2026 年終比賽茶</p>
+      <h2 id="tea-title">兩款任搭 <span>5 盒 NT$7,200</span></h2>
+      <p>可以全選同一款，也可以自由混搭。<span class="saving">原價 NT$9,000，現省 NT$1,800。</span></p>
+    </header>
+    <div class="teas">
+      <article>
+        <img src="/images/line/2026-renai-tea-king-merit.jpg" width="784" height="524" alt="南投仁愛鄉農會台灣高山茶王優良獎綠色禮盒" decoding="async" />
+        <div><p>南投仁愛鄉農會</p><h3>台灣高山茶王比賽茶</h3><strong>優良獎</strong></div>
+      </article>
+      <article>
+        <img src="/images/line/2026-lishan-winter-three-star.jpg" width="227" height="128" alt="梨山和平鄉農會冬茶三星獎禮盒與提袋" decoding="async" />
+        <div><p>梨山和平鄉農會</p><h3>冬茶比賽茶</h3><strong>三星獎</strong></div>
+      </article>
+    </div>
+    <p class="spec"><strong>單盒 NT$1,800</strong>　<span>每盒 2 罐，共 300 公克（半斤）</span></p>
+    <div class="choose">
+      <label for="tea-pair">五盒怎麼配？</label>
+      <select id="tea-pair" aria-describedby="freight">
+        {options.map(({label, url}) => <option value={url}>{label}</option>)}
+      </select>
+      <a id="tea-ask" href={options[0].url} target="_blank" rel="noopener">用 LINE 詢問這個組合</a>
+    </div>
+    <p id="freight"><b>運費私訊確認。</b>選好後，到 LINE 確認盒數再傳送。</p>
+    <p class="solo"><a href={lineMessageUrl('年終比賽茶')} target="_blank" rel="noopener">想單買或看兩款詳細資料？請點這裡詢問</a></p>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const pair = document.getElementById('tea-pair');
+    const ask = document.getElementById('tea-ask');
+    const update = () => { ask.href = pair.value; };
+    pair.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+    // Keep the global shopping shortcut clear of the local ordering controls.
+    const observeShortcut = () => {
+      const link = document.querySelector(".line-float");
+      if (!link || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        link.style.visibility = entry.isIntersecting ? "hidden" : "";
+      });
+      observer.observe(document.getElementById("year-end"));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observeShortcut, {once:true});
+    else observeShortcut();
+  })();
+</script>
+<style>
+  #year-end { scroll-margin-top: 5.5rem; background: #fffaf0; color: var(--ink-light); padding: clamp(2rem,4vw,4.5rem) 1.25rem; text-align: center; font-size:1.125rem; line-height:1.65; }
+  .tea-wrap {max-width: 1070px; margin:auto;}
+  .season {color:var(--tea-green-deep);letter-spacing:.13em;font-weight:700;}
+  h2 {margin: .25rem 0 .7rem;font-size:clamp(1.9rem,4vw,3rem);line-height:1.35;color:var(--tea-green-deep);}
+  h2 span, article strong {color:#973a22;white-space:nowrap;}
+  .teas {display:grid;grid-template-columns:repeat(2,1fr);margin:1.65rem 0 1.25rem;padding:1.6rem 0;border-block:1px solid #cbbb9f;gap:2rem;}
+  article {display:flex;align-items:center;text-align:left;gap:clamp(1rem,2vw,1.75rem);}
+  article img {width:40%;max-width:216px;height:auto;}
+  article p {color:var(--tea-green);font-weight:500;}
+  h3 {font-size:clamp(1.1rem,1.85vw,1.48rem);line-height:1.5;color:var(--ink);font-weight:700;}
+  article strong {font:700 1.5rem/1.55 var(--font-serif);}
+  .spec strong {color:var(--tea-green-deep);font-size:1.3rem;}
+  .choose {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.9rem;margin:1.4rem auto .7rem;}
+  label {font-weight:700;}
+  select, #tea-ask {display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:3.5rem;border-radius:4px;font:600 1.125rem/1.5 var(--font-sans);padding:.7rem 1.2rem;}
+  select {background:white;cursor:pointer;color:var(--ink);border:1px solid var(--tea-green);padding-right:2rem;}
+  #tea-ask {background:#17523e;color:white;}
+  #tea-ask:hover {background:#0e3a2c;}
+  #freight {font-size:1.04rem;}
+  .solo {margin-top:.7rem;}
+  .solo a {text-decoration:underline;text-underline-offset:4px;color:var(--tea-green-deep);}
+  @media(max-width: 840px) {
+    .teas {grid-template-columns:1fr;max-width:510px;margin-inline:auto;gap:1.45rem;}
+    .choose {flex-direction:column;max-width:390px;gap:.6rem;}
+    select, #tea-ask {width:100%;}
+  }
+  @media(max-width: 540px) {
+    #year-end {padding:1.65rem 1rem;font-size:1.04rem;}
+    .spec span,h2 span,.saving {display:block;}
+    .teas {margin-block:1.2rem 1rem;padding-block:1rem;gap:1rem;}
+    article {gap:.85rem;}
+    article img {width:39%;}
+    h3 {font-size:1.07rem;}
+    article strong {font-size:1.3rem;}
+    .solo {text-wrap:balance;}
+  }
+</style>

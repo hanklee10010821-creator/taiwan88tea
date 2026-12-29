@@ -1,4 +1,5 @@
 ---
+import YearEndTea from '../components/YearEndTea.astro';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { lineMessageUrl, lineMessages } from '../lib/line';
@@ -10,20 +11,14 @@ const posts = (await getCollection('blog')).sort(
 
 <Base title="88茶葉｜台灣高山茶宅配到府" description="88茶葉提供台灣高山茶宅配貨到付款，梨山、阿里山、杉林溪、鹿谷茶葉直送到家。138則五星好評，不滿意保證退費！">
 
-  <!-- Promo Banner -->
-  <div style="background: var(--gold-dark); color: white; text-align: center; padding: 0.8rem 1rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; position: relative; z-index: 10;">
-    🏆 <b>本期主打｜梨山農會春茶比賽三星獎</b>　300g 禮盒每盒 NT$1,800，2盒免運・本批售完為止
-    <a href="/products/lishan-competition-3star" style="color: white; text-decoration: underline; margin-left: 10px; font-weight: bold;">查看完整介紹 →</a>
-  </div>
-
   <!-- Hero -->
   <section class="hero">
     <img src="/images/hero-tea.jpg" alt="台灣高山茶" class="hero-bg" loading="eager" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge">EST. 88茶葉</div>
+      <div class="hero-badge">88 茶葉・2026 年終茶禮</div>
       <h1>來自台灣高山的<br/>好茶，宅配到家</h1>
-      <p class="hero-sub">梨山・阿里山・杉林溪・鹿谷<br/>海拔 1,000～2,600 公尺，產地直送</p>
+      <p class="hero-sub">梨山・阿里山・杉林溪・鹿谷<br/>兩款比賽茶任搭 5 盒 NT$7,200<br/>運費私訊確認</p>
       <div class="hero-stats">
         <div class="stat">
           <span class="stat-num">7,500+</span>
@@ -40,11 +35,13 @@ const posts = (await getCollection('blog')).sort(
           <span class="stat-label">退費保證</span>
         </div>
       </div>
-      <a href={lineMessageUrl(lineMessages.awardLishan)} target="_blank" rel="noopener" class="hero-cta">
-        加 LINE 詢問比賽茶 →
+      <a href="#year-end" class="hero-cta">
+        看兩款實拍，選五盒搭配 ↓
       </a>
     </div>
   </section>
+
+  <YearEndTea />
 
   <!-- 特色橫條 -->
   <section class="features-bar">

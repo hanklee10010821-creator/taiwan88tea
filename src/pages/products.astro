@@ -1,17 +1,20 @@
 ---
+import YearEndTea from '../components/YearEndTea.astro';
 import Base from '../layouts/Base.astro';
 import { lineMessageUrl, lineMessages } from '../lib/line';
 ---
 
-<Base title="嚴選茶品 - 88茶葉" description="探索 88茶葉嚴選的梨山農會春茶比賽三星獎、阿里山、杉林溪與石棹珠露，台灣高山茶宅配到府。">
+<Base title="嚴選茶品 - 88茶葉" description="2026 年終比賽茶，南投仁愛鄉農會優良獎、梨山和平鄉農會冬茶三星獎，任選 5 盒 NT$7,200，運費私訊確認。另有春茶、阿里山、杉林溪與石棹珠露。">
   <!-- Hero -->
   <section class="products-hero">
     <div class="products-hero-content">
       <span class="section-tag">嚴選茶品</span>
-      <h1>2026 春茶大賞<br/>比賽茶本批售完為止</h1>
-      <p>送禮首選【梨山農會春茶比賽三星獎】。<br/>自己常喝、重視份量與回甘，可選歷史熱銷【石棹珠露】。</p>
+      <h1>送親友三盒，<wbr/>自己留兩盒</h1>
+      <p>南投優良獎、梨山冬茶三星獎<br/>同款或混搭，都享五盒年終價。</p>
     </div>
   </section>
+
+  <YearEndTea />
 
   <!-- Products List -->
   <section class="products-list-section">
@@ -23,7 +26,7 @@ import { lineMessageUrl, lineMessages } from '../lib/line';
         <div class="product-card">
           <div class="product-image">
             <img src="/images/lishan-competition-3star-2026.jpg" alt="2026 梨山農會春茶比賽三星獎禮盒" loading="lazy" decoding="async" />
-            <div class="product-badge award-badge">本期主打・三星獎</div>
+            <div class="product-badge award-badge">春茶限定・三星獎</div>
           </div>
           <div class="product-info">
             <span class="product-category">梨山茶區 / 農會春茶比賽三星獎</span>
@@ -42,7 +45,7 @@ import { lineMessageUrl, lineMessages } from '../lib/line';
               <span class="price-current">2026 春茶比賽三星獎</span>
               <span class="price-note">每盒 300g 優惠價 <strong>$1,800</strong></span>
             </div>
-            <p class="mix-note">🎁 2 盒 $3,600 免運｜1 盒運費另計｜本批售完為止</p>
+            <p class="mix-note">梨山春茶 2 盒 NT$3,600 免運，1 盒運費另計。春茶單獨計價，不列入年終五盒搭配。</p>
             <div class="product-actions">
               <a href="/products/lishan-competition-3star" class="product-secondary">查看完整介紹</a>
               <a href={lineMessageUrl(lineMessages.awardLishan)} target="_blank" rel="noopener" class="product-cta">加 LINE 訂購 →</a>
@@ -142,15 +145,15 @@ import { lineMessageUrl, lineMessages } from '../lib/line';
       <h2>為什麼選擇 88茶葉？</h2>
       <div class="promise-wrap">
         <div class="promise-item">
-          <h3>📦 免運費 貨到付款</h3>
-          <p>買茶無壓力，在家收貨最安心</p>
+          <h3>📦 宅配貨到付款</h3>
+          <p>依各茶款核對運費與含運總額</p>
         </div>
         <div class="promise-item">
           <h3>💯 不滿意 包退費</h3>
           <p>喝不習慣？我們無條件退換</p>
         </div>
         <div class="promise-item">
-          <h3>👩‍💼 真人客服 專業推薦</h3>
+          <h3>👩‍💼 客服人員協助選茶</h3>
           <p>不會選茶？加 LINE 由專人為您解答</p>
         </div>
       </div>
@@ -164,7 +167,7 @@ import { lineMessageUrl, lineMessages } from '../lib/line';
   .gift-guide-link a { color: var(--ink); text-underline-offset: .22em; }
   .products-hero {
     background: linear-gradient(rgba(26, 38, 24, 0.7), rgba(26, 38, 24, 0.8)), url('/images/hero-tea.jpg') center/cover;
-    padding: 6rem 1.5rem;
+    padding: 7rem 1.5rem 2.5rem;
     text-align: center;
     color: white;
   }
